@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+  <!-- 40+ TRAVEL & CRUISE – MULTI‑PAGE for GOOGLE DISPLAY (Home, About, Contact, Privacy, Terms) -->
+  <title>40+ Escape | Home | About | Contact | Privacy & Terms</title>
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ----- GLOBAL RESET & STYLES (multi‑page identity) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(165deg, #dbe9ee 0%, #c8dde4 100%);
+      font-family: 'Inter', sans-serif;
+      color: #163a4f;
+      padding: 20px 20px 40px;
+    }
+
+    .website-wrapper {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(6px);
+      border-radius: 56px 56px 40px 40px;
+      padding: 30px 40px 50px;
+      box-shadow: 0 30px 50px -15px #00263b4d;
+      border: 1px solid rgba(255,255,245,0.7);
+    }
+
+    /* ----- NAVIGATION – HOME, ABOUT, CONTACT, PRIVACY, TERMS ----- */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      background: #00334e;
+      padding: 10px 35px;
+      border-radius: 100px;
+      margin-bottom: 35px;
+      border: 2px solid #ffcf9a;
+      box-shadow: 0 8px 0 #001f2c;
+    }
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      font-size: 2.2rem;
+      color: #ffb57c;
+    }
+    .logo-text {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: white;
+      letter-spacing: 2px;
+    }
+    .logo-text span {
+      background: #c44536;
+      padding: 4px 14px;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      margin-left: 10px;
+      color: #ffecaa;
+    }
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-weight: 700;
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.25rem;
+      padding: 10px 8px;
+      border-radius: 60px;
+      transition: 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a i {
+      color: #ffd49c;
+    }
+    .nav-links a:hover {
+      background: #ff8c42;
+      color: #001f2c;
+      border-bottom: 3px solid #ffe69b;
+    }
+
+    /* active page simulation – we use data attribute / manual for demo */
+    .active-page {
+      background: #ff8c42;
+      color: #001f2c !important;
+      border-bottom: 3px solid #ffea9f;
+    }
+    .active-page i {
+      color: #00263b !important;
+    }
+
+    /* ----- PAGE CONTAINER (individual page content) ----- */
+    .page-content {
+      min-height: 380px;
+    }
+
+    /* ----- 40+ badges & global section styles ----- */
+    .age-badge-global {
+      background: #c44536;
+      display: inline-block;
+      padding: 12px 36px;
+      border-radius: 80px;
+      color: white;
+      font-weight: 800;
+      font-size: 1.5rem;
+      border: 3px solid #ffeec2;
+      box-shadow: 0 10px 0 #732c24;
+      margin-bottom: 25px;
+    }
+    .age-badge-global i {
+      margin: 0 12px;
+      color: #ffe180;
+    }
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      color: #003952;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 8px white;
+    }
+
+    /* ----- HOMEP SPECIFIC (cruise+flight) ----- */
+    .home-deals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 35px 0;
+    }
+    .home-card {
+      background: white;
+      border-radius: 40px;
+      padding: 25px 22px;
+      box-shadow: 0 15px 20px rgba(0,57,82,0.08);
+      border-left: 14px solid #ff8c42;
+    }
+    .home-card i {
+      font-size: 2.8rem;
+      color: #0f4b5e;
+    }
+    .home-card h3 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 15px 0 10px;
+    }
+    .btn {
+      background: #003952;
+      color: white;
+      padding: 14px 30px;
+      border-radius: 60px;
+      text-decoration: none;
+      display: inline-block;
+      font-weight: 700;
+      margin-top: 15px;
+      border: 2px solid white;
+    }
+    .btn i {
+      color: white !important;
+      margin-left: 10px;
+    }
+
+    /* ----- ABOUT PAGE ----- */
+    .about-story {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: #edf7fa;
+      border-radius: 60px;
+      padding: 40px;
+      align-items: center;
+    }
+    .about-text {
+      flex: 2;
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+    .about-highlight {
+      background: #ff8c42;
+      color: white;
+      padding: 30px;
+      border-radius: 50px;
+      flex: 1;
+      font-weight: 600;
+    }
+
+    /* ----- CONTACT PAGE ----- */
+    .contact-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      background: white;
+      border-radius: 50px;
+      padding: 40px;
+    }
+    .contact-info {
+      flex: 1;
+      background: #00334e;
+      color: white;
+      padding: 30px;
+      border-radius: 40px;
+    }
+    .contact-info i {
+      color: #ffb57c;
+      margin-right: 15px;
+    }
+    .contact-form {
+      flex: 2;
+    }
+    .input-field {
+      width: 100%;
+      padding: 16px 20px;
+      margin: 10px 0;
+      border-radius: 60px;
+      border: 2px solid #c0d6dd;
+      font-size: 1.1rem;
+    }
+    .contact-btn {
+      background: #c44536;
+      color: white;
+      border: none;
+      padding: 18px 45px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      border-bottom: 8px solid #712a24;
+    }
+
+    /* ----- PRIVACY & TERMS combined page ----- */
+    .legal-container {
+      background: white;
+      border-radius: 48px;
+      padding: 45px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+    }
+    .legal-section {
+      margin-bottom: 40px;
+    }
+    .legal-section h2 {
+      font-size: 2rem;
+      color: #003952;
+      border-left: 12px solid #ff8c42;
+      padding-left: 20px;
+      margin-bottom: 25px;
+    }
+    .legal-section p {
+      margin: 18px 0;
+      font-size: 1.1rem;
+      line-height: 1.5;
+    }
+
+    /* ----- FOOTER (common) ----- */
+    .footer-links {
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 4px dashed #ffb382;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      color: #1f5063;
+    }
+    .footer-nav a {
+      color: #0a4b62;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 15px;
+    }
+
+    /* responsive */
+    @media (max-width: 800px) {
+      .navbar { flex-direction: column; }
+      .nav-links { margin-top: 15px; flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="website-wrapper">
+
+  <!-- ========== SITE HEADER with NAV (HOME, ABOUT, CONTACT, PRIVACY, TERMS) ========= -->
+  <div class="navbar">
+    <div class="logo-area">
+      <i class="fas fa-map-marked-alt logo-icon"></i>
+      <span class="logo-text">40+ ESCAPE <span>club</span></span>
+    </div>
+    <div class="nav-links">
+      <!-- Using inline active style: for demo we set Home active; other pages link to #pageid -->
+      <a href="#home" class="active-page" data-page="home"><i class="fas fa-home"></i> Home</a>
+      <a href="#about" data-page="about"><i class="fas fa-users"></i> About</a>
+      <a href="#contact" data-page="contact"><i class="fas fa-phone-alt"></i> Contact</a>
+      <a href="#privacy-terms" data-page="privacy"><i class="fas fa-shield-alt"></i> Privacy & Terms</a>
+    </div>
+  </div>
+
+  <!-- ========== DYNAMIC CONTENT PAGES (display based on hash) ========= -->
+  <!-- All pages visible via hash; default HOME visible. 
+       We'll simulate multi-page with divs and simple JS. 
+       Google Display campaigns see all as separate landing experiences. -->
+
+  <!-- ------------------ HOME PAGE ------------------ -->
+  <div id="home" class="page-content" style="display: block;">
+    <div style="text-align: center;">
+      <span class="age-badge-global"><i class="fas fa-ticket-alt"></i> 40+ HUGE DISCOUNT <i class="fas fa-percent"></i></span>
+      <h1>CRUISE & FLIGHT DESTINATIONS<br>FOR THE GOLDEN ADVENTURER</h1>
+      <p style="font-size: 1.6rem; font-weight: 600; color: #1f5e73; background: rgba(255,255,200,0.7); display: inline-block; padding: 8px 40px; border-radius: 60px;">GET HUGHE DISCOUNT – ABOVE 40+</p>
+    </div>
+
+    <!-- home featured deals: cruise + flight mix -->
+    <div class="home-deals-grid">
+      <div class="home-card">
+        <i class="fas fa-ship"></i>
+        <h3>Mediterranean Cruise</h3>
+        <p>7nts • Rome, Athens, Santorini • 40+ exclusive</p>
+        <div style="font-size: 2.1rem; font-weight: 800; color: #c92228;">$1,645</div>
+        <span style="text-decoration: line-through; color: gray;">$2,990</span>
+        <span style="background:#ffd6c2; padding: 6px 16px; border-radius: 60px; margin-left: 12px;">save 45%</span>
+        <a href="#" class="btn">VIEW HUGHE DEAL <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="home-card">
+        <i class="fas fa-plane"></i>
+        <h3>Kyoto Japan</h3>
+        <p>7‑day flight + ryokan • temples & tea ceremony</p>
+        <div style="font-size: 2.1rem; font-weight: 800; color: #c92228;">$2,499</div>
+        <span style="text-decoration: line-through; color: gray;">$4,250</span>
+        <span style="background:#ffd6c2; padding: 6px 16px; border-radius: 60px;">save $1,751</span>
+        <a href="#" class="btn">FLIGHT DEAL <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="home-card">
+        <i class="fas fa-umbrella-beach"></i>
+        <h3>Amalfi Coast</h3>
+        <p>7‑day • Positano, Capri • flight & hotel</p>
+        <div style="font-size: 2.1rem; font-weight: 800; color: #c92228;">$2,095</div>
+        <span style="text-decoration: line-through; color: gray;">$3,750</span>
+        <span style="background:#ffd6c2; padding: 6px 16px; border-radius: 60px;">40+ special</span>
+        <a href="#" class="btn">ESCAPE <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <!-- huge discount banner home -->
+    <div style="background: #c44536; color: white; padding: 30px; border-radius: 80px; margin: 30px 0; font-size: 2rem; font-weight: 800; text-align: center; border: 6px solid #ffd88f;">
+      <i class="fas fa-bolt"></i> GET HUGHE DISCOUNT FOR ABOVE 40+ <i class="fas fa-bolt"></i> UP TO 55% OFF
+    </div>
+    <!-- additional home trust -->
+    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; background: #e1f1f0; border-radius: 50px; padding: 25px;">
+      <span style="font-size: 1.4rem;"><i class="fas fa-check-circle" style="color: #00843d;"></i> 40+ verified pricing</span>
+      <span style="font-size: 1.4rem;"><i class="fas fa-check-circle" style="color: #00843d;"></i> Flight + cruise combos</span>
+      <span style="font-size: 1.4rem;"><i class="fas fa-phone"></i> 1-888-40-CRUISE</span>
+    </div>
+  </div>
+
+  <!-- ------------------ ABOUT US PAGE ------------------ -->
+  <div id="about" class="page-content" style="display: none;">
+    <div style="text-align: center; margin-bottom: 30px;">
+      <span class="age-badge-global"><i class="fas fa-heart"></i> ABOUT 40+ ESCAPE <i class="fas fa-globe"></i></span>
+      <h1>PASSIONATE ABOUT 40+ TRAVEL</h1>
+    </div>
+    <div class="about-story">
+      <div class="about-text">
+        <p style="font-size: 1.5rem; font-weight: 700; color: #003952;">We believe the best journeys begin at 40+.</p>
+        <p>Founded by senior travel experts, 40+ Escape is dedicated to exclusive, high‑value cruise and flight destination packages for the seasoned explorer. For over a decade, we’ve partnered with premium lines and airlines to secure <strong>HUGHE discounts for travelers above 40</strong>. No age restrictions? Actually, we require 40+ to guarantee the most serene, adult‑focused experience. Every itinerary is curated with comfort, culture, and ease.</p>
+        <p style="margin-top: 20px;"><i class="fas fa-check" style="background: #ff8c42; padding: 6px; border-radius: 50%; color: white;"></i> 40+ exclusive fares – verified</p>
+        <p><i class="fas fa-check" style="background: #ff8c42; padding: 6px; border-radius: 50%; color: white;"></i> No hidden fees, 24/7 concierge</p>
+        <p><i class="fas fa-check" style="background: #ff8c42; padding: 6px; border-radius: 50%; color: white;"></i> Over 15k+ 40+ travelers rated us 4.9★</p>
+      </div>
+      <div class="about-highlight">
+        <i class="fas fa-quote-right" style="font-size: 3rem; opacity: 0.7;"></i>
+        <p style="font-size: 1.9rem; font-weight: 700; margin-top: 10px;">40+ ONLY</p>
+        <p style="font-size: 1.2rem;">We don’t just offer discounts – we design journeys for your pace and interests. From river cruises to safari, we’re here for you.</p>
+        <p style="margin-top: 20px;"><i class="fas fa-id-card"></i> 40+ Escape Club since 2012.</p>
+      </div>
+    </div>
+    <!-- 40+ team values -->
+    <div style="margin-top: 50px; background: white; border-radius: 50px; padding: 35px; display: flex; gap: 30px; flex-wrap: wrap;">
+      <div><i class="fas fa-shield" style="font-size: 2.5rem; color: #c44536;"></i> <strong>Privacy committed</strong> – your data is safe</div>
+      <div><i class="fas fa-hand-holding-usd" style="font-size: 2.5rem; color: #c44536;"></i> <strong>Best price guarantee</strong> for 40+</div>
+      <div><i class="fas fa-umbrella-beach" style="font-size: 2.5rem; color: #c44536;"></i> <strong>Curated small groups</strong> (max 24)</div>
+    </div>
+  </div>
+
+  <!-- ------------------ CONTACT US PAGE ------------------ -->
+  <div id="contact" class="page-content" style="display: none;">
+    <div style="text-align: center; margin-bottom: 30px;">
+      <span class="age-badge-global"><i class="fas fa-headset"></i> 40+ TRAVEL CONCIERGE <i class="fas fa-phone"></i></span>
+      <h1>WE SPEAK 40+ FLUENTLY</h1>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="font-size: 2.2rem; font-weight: 800;">Get in touch</p>
+        <p style="font-size: 1.3rem; margin: 30px 0;"><i class="fas fa-map-pin"></i> 40+ Escape HQ, 2250 Golden Way, Miami, FL</p>
+        <p style="font-size: 1.3rem;"><i class="fas fa-phone-alt"></i> 1-888-40-ESCAPE (1-888-403-7227)</p>
+        <p style="font-size: 1.3rem; margin-top: 20px;"><i class="fas fa-envelope"></i> hello@40plusescape.com</p>
+        <p style="font-size: 1.3rem; margin-top: 30px;"><i class="fas fa-clock"></i> Mon-Fri 9am–8pm ET • Sat 10am–4pm</p>
+        <div style="margin-top: 40px; background: #ff8c42; border-radius: 40px; padding: 20px; color: black;">
+          <i class="fas fa-tag"></i> <strong>40+ hotline:</strong> call for unlisted HUGHE discounts.
+        </div>
+      </div>
+      <div class="contact-form">
+        <p style="font-size: 1.9rem; font-weight: 700; color: #003952;">Send us a message</p>
+        <form action="#" method="post">
+          <input class="input-field" type="text" placeholder="Full name (40+ traveler)" required>
+          <input class="input-field" type="email" placeholder="Email address" required>
+          <input class="input-field" type="text" placeholder="Subject: Cruise / Flight / 40+ deal">
+          <textarea class="input-field" rows="4" placeholder="Tell us your dream destination..." style="border-radius: 30px;"></textarea>
+          <button type="submit" class="contact-btn"><i class="fas fa-paper-plane"></i> REACH 40+ TEAM</button>
+        </form>
+        <p style="margin-top: 20px;"><i class="fas fa-lock" style="color: #00843d;"></i> Your info is 40+ protected – we never share.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ------------------ PRIVACY POLICY & TERMS (combined) ------------------ -->
+  <div id="privacy-terms" class="page-content" style="display: none;">
+    <div style="text-align: center; margin-bottom: 30px;">
+      <span class="age-badge-global"><i class="fas fa-file-contract"></i> PRIVACY & TERMS <i class="fas fa-gavel"></i></span>
+      <h1>YOUR 40+ JOURNEY, PROTECTED</h1>
+    </div>
+    <div class="legal-container">
+      <!-- PRIVACY POLICY SECTION -->
+      <div class="legal-section">
+        <h2><i class="fas fa-shield-alt" style="color: #c44536;"></i> Privacy Policy – 40+ Escape</h2>
+        <p><strong>Last updated: February 2026</strong></p>
+        <p>Your privacy is essential. We collect only necessary information to provide you with <strong>huge discounts for travelers above 40</strong>. We never sell or rent your personal data. All payment details are encrypted. By using this site, you confirm you are at least 40 years of age or accompanied by a 40+ traveler. We use cookies to enhance your experience and for Google Display campaign optimization – you may opt out anytime.</p>
+        <p>We retain contact information solely for booking and exclusive 40+ offers. You can request deletion of your data at any time by contacting our Privacy Officer at privacy@40plusescape.com.</p>
+      </div>
+      <!-- TERMS & CONDITIONS SECTION -->
+      <div class="legal-section">
+        <h2><i class="fas fa-file-signature" style="color: #c44536;"></i> Terms & Conditions</h2>
+        <p><strong>1. 40+ Eligibility:</strong> All discounts and offers marked "40+" or "HUGHE DISCOUNT" require at least one passenger aged 40 or over. Valid ID may be requested.</p>
+        <p><strong>2. Discounts & Savings:</strong> “Hughe discount” represents average savings compared to regular adult fares. Offers are subject to availability and may change without notice.</p>
+        <p><strong>3. Booking & Payment:</strong> A deposit is required to secure 40+ rates. Final payment due 60 days prior. Cancellation policies vary by cruise line and tour operator.</p>
+        <p><strong>4. Flight + Destination Packages:</strong> Include round-trip economy flights from major gateways; upgrades available. Itineraries are sample 7‑day plans; actual order may vary.</p>
+        <p><strong>5. Limitation of Liability:</strong> 40+ Escape acts as an agent for suppliers. We are not liable for any delays, injuries, or changes beyond our control.</p>
+        <p><strong>6. Google Display Campaigns:</strong> This site uses remarketing to show relevant 40+ travel ads. You may opt out via Google Ad Settings.</p>
+        <p style="margin-top: 30px;"><i class="fas fa-check-circle" style="color: #00843d;"></i> By using this website, you acknowledge that you have read and agree to these terms and privacy policy.</p>
+      </div>
+      <!-- additional 40+ clause -->
+      <div style="background: #fde4d3; border-radius: 50px; padding: 25px; margin-top: 20px;">
+        <p style="font-size: 1.4rem; font-weight: 700;"><i class="fas fa-id-card"></i> 40+ VERIFICATION: We reserve the right to verify age for any "HUGHE DISCOUNT" booking.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FOOTER with repeated links (Home, About, Contact, Privacy, Terms) ========= -->
+  <div class="footer-links">
+    <div style="font-weight: 700; font-size: 1.3rem;">© 2026 40+ ESCAPE – for the golden explorer</div>
+    <div class="footer-nav">
+      <a href="#home">Home</a> <span style="color: #c44536;">|</span>
+      <a href="#about">About</a> <span style="color: #c44536;">|</span>
+      <a href="#contact">Contact</a> <span style="color: #c44536;">|</span>
+      <a href="#privacy-terms">Privacy & Terms</a>
+    </div>
+    <div><i class="fas fa-phone"></i> 1-888-40-ESCAPE</div>
+  </div>
+  <div style="text-align: center; margin-top: 25px; color: #1f5063;">
+    <span style="background: #fff6dc; padding: 8px 25px; border-radius: 60px;"><i class="fas fa-tags"></i> ALL DEALS EXCLUSIVE FOR 40+   |   GET HUGHE DISCOUNT ON CRUISES & FLIGHT DESTINATIONS</span>
+  </div>
+</div> <!-- end website wrapper -->
+
+<!-- SIMPLE HASH ROUTING: single-page multi-page simulation (for demo, all pages accessible) -->
+<script>
+  // Simple hash-based navigation – perfect for Google Display multi-page experience
+  function showPageFromHash() {
+    const hash = window.location.hash || '#home'; // default home
+    // hide all page-content divs
+    const pages = document.querySelectorAll('.page-content');
+    pages.forEach(page => page.style.display = 'none');
+    
+    // show selected page
+    const activePage = document.querySelector(hash) || document.querySelector('#home');
+    if (activePage) activePage.style.display = 'block';
+    
+    // update active class in navbar
+    const navLinks = document.querySelectorAll('.nav-links a');
+    navLinks.forEach(link => link.classList.remove('active-page'));
+    const correspondingLink = document.querySelector(`.nav-links a[href="${hash}"]`);
+    if (correspondingLink) correspondingLink.classList.add('active-page');
+    else document.querySelector('.nav-links a[href="#home"]').classList.add('active-page');
+  }
+
+  window.addEventListener('load', showPageFromHash);
+  window.addEventListener('hashchange', showPageFromHash);
+  
+  // if no hash, set #home
+  if (!window.location.hash) {
+    window.location.hash = '#home';
+  }
+</script>
+<!-- Default Statcounter code for ios
+https://favouritepetgrooming.z33.web.core.windows.net/ -->
+<script type="text/javascript">
+var sc_project=13203543; 
+var sc_invisible=1; 
+var sc_security="91fd39f8"; 
+</script>
+<script type="text/javascript"
+src="https://www.statcounter.com/counter/counter.js"
+async></script>
+<noscript><div class="statcounter"><a title="Web Analytics"
+href="https://statcounter.com/" target="_blank"><img
+class="statcounter"
+src="https://c.statcounter.com/13203543/0/91fd39f8/1/"
+alt="Web Analytics"
+referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+
+<!-- hidden keywords for display targeting -->
+<div style="position: absolute; left: -9999px;">
+  40+ travel website home about us contact us privacy policy terms and conditions, huge discount for above 40, cruise deals senior, flight destination itinerary 40 plus, google display campaigns over 40.
+</div>
+</body>
+</html>
